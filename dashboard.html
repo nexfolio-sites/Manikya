@@ -248,7 +248,7 @@ function closeForm(){$("modal").classList.remove("show")}
 $("form").onsubmit=async e=>{
  e.preventDefault();if(busy||!store)return;busy=true;const sb=$("saveBtn");sb.disabled=true;sb.textContent="Saving…";formMsg("");
  try{
-  const id=$("pid").value,old=id?items.find(x=>x.id===id):null,price=Number($("price").value);
+  const id=$("pid").value,old=id?items.find(x=>String(x.id)===String(id)):null,price=Number($("price").value);
   if(!($("name").value.trim()))throw new Error("Please enter a product name.");
   if(!isFinite(price)||price<0)throw new Error("Please enter a valid price.");
   let img=$("image").value.trim()||null;if(img&&!okUrl(img))throw new Error("The image link must start with https://");
@@ -257,7 +257,7 @@ $("form").onsubmit=async e=>{
   const body={name:$("name").value.trim(),description:$("description").value.trim()||null,price,category:$("category").value,image_url:img,is_active:$("status").value==="Published"};
   let row;
   try{
-   if(id){const r=await rest("PATCH","products","id=eq."+encodeURIComponent(id)+"&store_id=eq."+store.id,body,"return=representation");if(!r||!r.length)throw new Error("Nothing was saved. You may not have permission to change this product.");row=r[0];items=items.map(x=>x.id===id?row:x);logs.unshift("Updated "+row.name+".")}
+   if(id){const r=await rest("PATCH","products","id=eq."+encodeURIComponent(id)+"&store_id=eq."+store.id,body,"return=representation");if(!r||!r.length)throw new Error("Nothing was saved. You may not have permission to change this product.");row=r[0];items=items.map(x=>String(x.id)===String(id)?row:x);logs.unshift("Updated "+row.name+".")}
    else{const r=await rest("POST","products","",Object.assign({store_id:store.id},body),"return=representation");row=r&&r[0];if(!row)throw new Error("Nothing was saved. You may not have permission to add products.");items.unshift(row);logs.unshift("Added "+row.name+".")}
   }catch(er){if(uploaded)dropPhoto(uploaded);throw er}
   if(old&&old.image_url&&old.image_url!==row.image_url)dropPhoto(old.image_url);
@@ -265,19 +265,19 @@ $("form").onsubmit=async e=>{
  }catch(err){formMsg(err.message==="Failed to fetch"?"Could not reach the server. Check your internet connection.":err.message)}
  busy=false;sb.disabled=false;sb.textContent="Save product"};
 async function removeItem(id){
- const p=items.find(x=>x.id===id);if(!p||!confirm("Delete "+p.name+"? This cannot be undone."))return;
+ const p=items.find(x=>String(x.id)===String(id));if(!p||!confirm("Delete "+p.name+"? This cannot be undone."))return;
  try{const r=await rest("DELETE","products","id=eq."+encodeURIComponent(id)+"&store_id=eq."+store.id,null,"return=representation");
   if(!r||!r.length)throw new Error("Nothing was deleted. You may not have permission.");
-  items=items.filter(x=>x.id!==id);logs.unshift("Removed "+p.name+".");dropPhoto(p.image_url);render()}
+  items=items.filter(x=>String(x.id)!==String(id));logs.unshift("Removed "+p.name+".");dropPhoto(p.image_url);render()}
  catch(err){alert("Could not delete: "+err.message)}}
 async function toggleItem(id){
- const p=items.find(x=>x.id===id);if(!p)return;
+ const p=items.find(x=>String(x.id)===String(id));if(!p)return;
  try{const r=await rest("PATCH","products","id=eq."+encodeURIComponent(id)+"&store_id=eq."+store.id,{is_active:!p.is_active},"return=representation");
   if(!r||!r.length)throw new Error("Nothing was changed. You may not have permission.");
-  items=items.map(x=>x.id===id?r[0]:x);logs.unshift((r[0].is_active?"Published ":"Hid ")+r[0].name+".");render()}
+  items=items.map(x=>String(x.id)===String(id)?r[0]:x);logs.unshift((r[0].is_active?"Published ":"Hid ")+r[0].name+".");render()}
  catch(err){alert("Could not update: "+err.message)}}
 $("rows").onclick=e=>{const b=e.target.closest("button[data-act]");if(!b)return;const id=b.dataset.id;
- if(b.dataset.act==="edit"){const p=items.find(x=>x.id===id);if(p)openForm(p)}else if(b.dataset.act==="del")removeItem(id);else toggleItem(id)};
+ if(b.dataset.act==="edit"){const p=items.find(x=>String(x.id)===String(id));if(p)openForm(p)}else if(b.dataset.act==="del")removeItem(id);else toggleItem(id)};
 $("add").onclick=$("add2").onclick=()=>openForm();$("close").onclick=$("cancel").onclick=closeForm;$("modal").onclick=e=>{if(e.target===$("modal"))closeForm()};
 ["search","catFilter","statusFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");const v=b.dataset.view;["overview","catalogue","collections","settings","overviewLower"].forEach(id=>$(id).classList.remove("active"));if(v==="overview"){["overview","catalogue","overviewLower"].forEach(id=>$(id).classList.add("active"))}else if(v==="products"){ $("catalogue").classList.add("active")}else{$(v).classList.add("active")} $("heading").textContent=({overview:"Welcome back.",products:"Your products.",collections:"Your collections.",settings:"Store settings."})[v];$("tableTitle").textContent=v==="products"?"Manage products":"Your catalogue"});

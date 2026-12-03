@@ -10,6 +10,119 @@
 .msg{grid-column:1/-1;font-size:11px;line-height:1.5;color:#965d5b;background:#f2e2df;border-radius:5px;padding:9px 11px}.msg[hidden]{display:none}.msg.ok{color:#57664d;background:#e8eee4}
 .shell.locked{visibility:hidden}.btn[disabled]{opacity:.6;cursor:wait}.topbtns{display:flex;gap:8px;align-items:center}.preview{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:10px;color:var(--muted)}.preview .thumb{width:54px;height:54px}.preview[hidden]{display:none}label input[type=file]{padding:8px}
 @media(max-width:850px){.shell{grid-template-columns:minmax(0,1fr)}.main{min-width:0}}
+
+/* ===== NEXTFOLIO premium dashboard visual redesign =====
+   Presentation-only overrides. Existing HTML IDs, Supabase settings,
+   authentication, database requests and product actions are untouched. */
+:root{
+ --wine:#171817;--wine2:#252724;--rose:#a88952;--rose2:#c8ad78;--champ:#d7bd8b;
+ --cream:#f4f2ed;--paper:#fffefa;--ink:#252722;--muted:#85857d;--line:#e8e4da;
+}
+html{background:var(--cream)}
+body{background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.005em}
+.shell{grid-template-columns:264px minmax(0,1fr);background:var(--cream)}
+.side{background:#171917;color:#f5f1e8;padding:34px 21px 24px;gap:34px;border-right:1px solid #30322e;box-shadow:8px 0 28px #1719170a}
+.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:5px;padding:0 12px;color:#f7f3e9}
+.brand small{font:9px Inter,Arial,sans-serif;letter-spacing:2.8px;color:#c5aa75;margin-top:9px}
+.store{background:#ffffff09;border:1px solid #ffffff17;padding:15px 14px;border-radius:12px;color:#aaa99f;font-size:11px;line-height:1.7}
+.store b{font-size:13px;color:#f6f2e8;font-weight:600}
+.navlabel{font-size:9px;letter-spacing:2.2px;color:#88897f;padding:0 12px;margin-bottom:11px}
+.nav{gap:6px}
+.nav button{padding:13px 14px;border-radius:9px;color:#b8b8ae;font-size:12px;transition:background .18s ease,color .18s ease}
+.nav button span{width:27px;color:#c7ad7d;font-size:15px}
+.nav button.active,.nav button:hover{background:#ffffff12;color:#fffdf5}
+.sidefoot{border-top:1px solid #ffffff1b;padding:18px 12px;color:#aaa99f;font-size:10px;line-height:1.8}
+.sidefoot b{display:inline-block;margin-top:3px;color:#f4f0e6;font-size:11px;font-weight:500;overflow-wrap:anywhere}
+.main{padding:38px clamp(18px,4.2vw,62px);max-width:1600px}
+.top{margin-bottom:30px;align-items:center}
+.kicker{font-size:9px;letter-spacing:2.1px;color:#9b8050;margin-bottom:9px;font-weight:650}
+.top h1{font:400 clamp(28px,3vw,39px) Georgia,serif;color:#22251f;letter-spacing:-.5px}
+.btn{background:#20231f;border:1px solid #20231f;color:#fffdf6;padding:12px 17px;border-radius:7px;font-size:11px;font-weight:600;letter-spacing:.2px;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+.btn:hover{background:#34382f;box-shadow:0 5px 14px #20231f18;transform:translateY(-1px)}
+.btn.light{background:transparent;color:#33362f;border-color:#d8d3c7}
+.btn.light:hover{background:#eeece5;box-shadow:none}
+.stats{gap:14px;margin-bottom:23px}
+.stat{background:var(--paper);border:1px solid var(--line);padding:20px 21px;border-radius:12px;box-shadow:0 3px 14px #28271f05;min-height:124px}
+.stat span{font-size:10px;color:#77796f;font-weight:550;letter-spacing:.15px}
+.stat strong{font:34px Georgia,serif;color:#292c25;margin:15px 0 5px}
+.stat small{font-size:9px;color:#9b8050;letter-spacing:.15px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 18px #28271f05}
+.panelhead{padding:21px 23px;border-bottom:1px solid var(--line)}
+.panelhead h2{font:400 24px Georgia,serif;color:#282b25}
+.panelhead p{font-size:10px;color:#85857d;line-height:1.6}
+.filters{padding:15px 20px;gap:9px}
+.field{border:1px solid #e5e1d7;background:#fffefa;padding:11px 13px;border-radius:7px;font-size:11px;color:#35372f}
+.field:focus{border-color:#b69b68;box-shadow:0 0 0 3px #b69b6818}
+.tablewrap{overflow-x:auto}
+table{min-width:650px}
+th{background:#f5f3ed;color:#828176;font-size:9px;letter-spacing:1.15px;padding:13px 19px}
+td{padding:14px 19px;border-top:1px solid #efede6;font-size:11px;color:#45463f}
+.pname b{font-size:11px;color:#292c26;font-weight:650}
+.pname small{color:#898980;font-size:9px;max-width:260px;line-height:1.45}
+.thumb{width:46px;height:46px;border-radius:8px;background:#eeece4;color:#9b8050}
+.status{padding:5px 9px;border-radius:20px;background:#e9eee5;color:#5d7154;font-size:9px;font-weight:650}
+.status.draft,.status.unavailable{background:#f2ece2;color:#927447}
+.mini{border:1px solid #e5e1d7;background:#fffefa;padding:7px 9px;border-radius:6px;font-size:10px;color:#45463b;transition:background .15s ease,border .15s ease}
+.mini:hover{background:#f3f0e8;border-color:#c9b88f}
+.lower{gap:15px;margin-top:16px}
+.note,.activity{padding:22px 23px}
+.note h3,.activity h3{font:400 22px Georgia,serif;color:#292c25;margin-bottom:10px}
+.note p{font-size:11px;line-height:1.8;color:#77796f}
+.activity div{border-top:1px solid #eeece5;padding:11px 0;font-size:10px;color:#77796f}
+.activity span{color:#9b8050}
+.dialog{background:#fffefa;border:1px solid #e8e4da;border-radius:14px;box-shadow:0 24px 80px #17191730}
+.dialoghead{padding:21px 24px;border-bottom:1px solid #eae6dc}
+.dialoghead h2{font:400 25px Georgia,serif;color:#292c25}
+.x{color:#77796f}
+form{padding:22px 24px;gap:14px}
+label{font-size:10px;color:#74756d;font-weight:550}
+label input,label select,label textarea{border:1px solid #e5e1d7;background:#fff;padding:12px;border-radius:7px;font-size:11px;color:#30332c}
+label input:focus,label select:focus,label textarea:focus{outline:none;border-color:#b69b68;box-shadow:0 0 0 3px #b69b6818}
+.hint{padding:0 24px 20px;color:#88877e;font-size:9px;line-height:1.7}
+.settings{padding:24px;font-size:12px;line-height:2.1;color:#77796f}
+.settings b{color:#30332c}
+.login{background:#f4f2ed;backdrop-filter:blur(8px)}
+.login .dialog{width:min(430px,100%);border-radius:16px}
+.login .brand{color:#242720;text-align:center;padding:30px 0 2px;font-size:27px}
+.login .brand small{color:#9b8050}
+.login .dialoghead{justify-content:center;border:0;padding:15px 24px 0}
+.login .dialoghead h2{font-size:25px}
+.login form{grid-template-columns:1fr;padding-top:20px}
+.login .hint{text-align:center}
+.msg{color:#865f37;background:#f4eee3;border-radius:7px}
+.msg.ok{color:#52694a;background:#edf1e9}
+.preview .thumb{width:56px;height:56px}
+@media(max-width:850px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .side{position:sticky;top:0;z-index:5;padding:12px 16px;gap:12px;box-shadow:0 5px 18px #17191712}
+ .brand{font-size:20px;letter-spacing:4px}
+ .brand small{font-size:7px;letter-spacing:2px}
+ .nav{gap:4px}.nav button{padding:10px 11px}
+ .main{padding:25px 17px}
+ .stats{gap:10px}
+}
+@media(max-width:520px){
+ .side{padding:10px 11px;gap:7px}
+ .brand{font-size:16px;letter-spacing:2.5px}
+ .brand small{font-size:6px;letter-spacing:1.3px;margin-top:5px}
+ .nav{gap:2px}.nav button{padding:9px 8px}
+ .main{padding:21px 12px}
+ .top{gap:9px;margin-bottom:21px}
+ .top h1{font-size:26px}
+ .top .btn{font-size:10px;padding:10px 10px}
+ .topbtns{gap:6px}
+ .stats{gap:8px}
+ .stat{padding:13px;min-height:108px}
+ .stat strong{font-size:27px;margin:12px 0 4px}
+ .panelhead{padding:16px}
+ .filters{padding:12px}
+ .panelhead h2{font-size:21px}
+ .lower{gap:10px}
+ .note,.activity{padding:18px}
+ .form{grid-template-columns:1fr}
+ .form label.full,.formactions{grid-column:1}
+}
+
 </style></head>
 <body><div class="shell locked" id="shell">
 <aside class="side"><div class="brand">MANIKYA<small>OWNER ATELIER</small></div><div class="store"><b id="storeName">MANIKYA Jewellers</b>Store management · Live</div><div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-view="overview"><span>⌂</span>Overview</button><button data-view="products"><span>◇</span>Products</button><button data-view="collections"><span>▦</span>Collections</button><button data-view="settings"><span>⚙</span>Settings</button></nav></div><div class="sidefoot">Signed in as<br><b id="who">Store Owner</b></div></aside>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#351b25"><meta name="robots" content="noindex,nofollow"><title>MANIKYA — Atelier Dashboard</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111318"><meta name="robots" content="noindex,nofollow"><title>NEXTFOLIO — Shared Store Dashboard</title>
 <style>
 :root{--wine:#351b25;--wine2:#512b38;--rose:#b97978;--rose2:#d6a3a0;--champ:#d8bd91;--cream:#f7f0e9;--paper:#fffaf5;--ink:#35262a;--muted:#8d7777;--line:#eadbd4}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial, sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{background:var(--wine);color:#f8eee7;padding:28px 18px;display:flex;flex-direction:column;gap:28px}.brand{font:26px Georgia;letter-spacing:5px;padding:0 10px}.brand small{display:block;font:8px Arial;letter-spacing:2px;color:var(--champ);margin-top:7px}.store{background:#ffffff12;border:1px solid #ffffff20;padding:13px;border-radius:10px;font-size:11px;color:#dfc9c3;line-height:1.6}.store b{display:block;color:#fff4eb;font-size:12px}.navlabel{font-size:9px;letter-spacing:2px;color:#c49c9c;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#e4d1cb;text-align:left;padding:13px;border-radius:9px;font-size:12px}.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}.nav button span{display:inline-block;width:25px;color:var(--champ)}.sidefoot{margin-top:auto;border-top:1px solid #ffffff22;padding:17px 10px;font-size:11px;color:#d9c3be}.main{padding:30px clamp(16px,4vw,55px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:28px}.kicker{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);margin-bottom:8px}.top h1{font:400 clamp(26px,3vw,36px) Georgia;margin:0;color:var(--wine)}.btn{border:1px solid var(--wine);background:var(--wine);color:#fff5ed;padding:12px 16px;border-radius:6px;font-size:11px;letter-spacing:.5px}.btn:hover{background:var(--wine2)}.btn.light{background:transparent;color:var(--wine);border-color:#d5b9b0}.btn.red{background:#985b5c;border-color:#985b5c}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}.stat{background:var(--paper);border:1px solid var(--line);padding:18px;border-radius:10px}.stat span{font-size:10px;color:var(--muted)}.stat strong{display:block;font:30px Georgia;color:var(--wine);margin:13px 0 4px}.stat small{font-size:9px;color:var(--rose)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}.panelhead{padding:19px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panelhead h2{font:23px Georgia;font-weight:400;color:var(--wine);margin:0}.panelhead p{font-size:10px;color:var(--muted);margin:5px 0 0}.filters{display:flex;gap:8px;padding:14px 18px;flex-wrap:wrap}.field{border:1px solid var(--line);background:#fffdf9;padding:10px 12px;border-radius:5px;font-size:11px;color:var(--ink);outline:none}.field:focus{border-color:var(--rose)}.search{flex:1;min-width:180px}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th{text-align:left;background:#f4e9e3;color:#8c7371;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:12px 18px;font-weight:500}td{padding:13px 18px;border-top:1px solid #f0e6e0;font-size:11px}.pname{display:flex;gap:10px;align-items:center}.thumb{width:42px;height:42px;border-radius:6px;background:#ead8d0;display:grid;place-items:center;color:var(--wine);font-size:19px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.pname b{display:block;font-size:11px}.pname small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#e8eee4;color:#57664d;font-size:9px}.status.draft,.status.unavailable{background:#f2e2df;color:#965d5b}.actions{display:flex;gap:5px}.mini{border:1px solid var(--line);background:#fffaf5;padding:7px 8px;border-radius:5px;font-size:10px;color:var(--wine)}.lower{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:15px}.note{padding:20px}.note h3{font:21px Georgia;font-weight:400;color:var(--wine);margin:0 0 8px}.note p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}.activity{padding:20px}.activity h3{font:21px Georgia;font-weight:400;color:var(--wine);margin:0 0 12px}.activity div{border-top:1px solid var(--line);padding:10px 0;font-size:10px;color:var(--muted)}.activity span{color:var(--rose);padding-right:7px}.modal{position:fixed;inset:0;background:#24151bbd;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.modal.show{display:flex}.dialog{background:var(--paper);width:min(540px,100%);max-height:92vh;overflow:auto;border-radius:10px}.dialoghead{padding:19px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.dialoghead h2{font:24px Georgia;font-weight:400;color:var(--wine);margin:0}.x{border:0;background:none;font-size:24px;color:var(--muted)}form{padding:20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:10px;color:var(--muted);display:grid;gap:6px}label.full,.formactions{grid-column:1/-1}label input,label select,label textarea{width:100%;border:1px solid var(--line);background:white;padding:11px;border-radius:5px;font-size:11px;color:var(--ink);outline:none}textarea{min-height:70px;resize:vertical}.formactions{display:flex;justify-content:flex-end;gap:8px;padding-top:5px}.hint{padding:0 22px 18px;color:var(--muted);font-size:9px;line-height:1.5}.view{display:none}.view.active{display:block}.settings{padding:22px;font-size:12px;line-height:2;color:var(--muted)}.settings b{color:var(--wine)}
@@ -11,127 +11,106 @@
 .shell.locked{visibility:hidden}.btn[disabled]{opacity:.6;cursor:wait}.topbtns{display:flex;gap:8px;align-items:center}.preview{grid-column:1/-1;display:flex;gap:10px;align-items:center;font-size:10px;color:var(--muted)}.preview .thumb{width:54px;height:54px}.preview[hidden]{display:none}label input[type=file]{padding:8px}
 @media(max-width:850px){.shell{grid-template-columns:minmax(0,1fr)}.main{min-width:0}}
 
-/* ===== NEXTFOLIO premium dashboard visual redesign =====
-   Presentation-only overrides. Existing HTML IDs, Supabase settings,
-   authentication, database requests and product actions are untouched. */
-:root{
- --wine:#171817;--wine2:#252724;--rose:#a88952;--rose2:#c8ad78;--champ:#d7bd8b;
- --cream:#f4f2ed;--paper:#fffefa;--ink:#252722;--muted:#85857d;--line:#e8e4da;
-}
-html{background:var(--cream)}
-body{background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.005em}
-.shell{grid-template-columns:264px minmax(0,1fr);background:var(--cream)}
-.side{background:#171917;color:#f5f1e8;padding:34px 21px 24px;gap:34px;border-right:1px solid #30322e;box-shadow:8px 0 28px #1719170a}
-.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:5px;padding:0 12px;color:#f7f3e9}
-.brand small{font:9px Inter,Arial,sans-serif;letter-spacing:2.8px;color:#c5aa75;margin-top:9px}
-.store{background:#ffffff09;border:1px solid #ffffff17;padding:15px 14px;border-radius:12px;color:#aaa99f;font-size:11px;line-height:1.7}
-.store b{font-size:13px;color:#f6f2e8;font-weight:600}
-.navlabel{font-size:9px;letter-spacing:2.2px;color:#88897f;padding:0 12px;margin-bottom:11px}
-.nav{gap:6px}
-.nav button{padding:13px 14px;border-radius:9px;color:#b8b8ae;font-size:12px;transition:background .18s ease,color .18s ease}
-.nav button span{width:27px;color:#c7ad7d;font-size:15px}
-.nav button.active,.nav button:hover{background:#ffffff12;color:#fffdf5}
-.sidefoot{border-top:1px solid #ffffff1b;padding:18px 12px;color:#aaa99f;font-size:10px;line-height:1.8}
-.sidefoot b{display:inline-block;margin-top:3px;color:#f4f0e6;font-size:11px;font-weight:500;overflow-wrap:anywhere}
-.main{padding:38px clamp(18px,4.2vw,62px);max-width:1600px}
-.top{margin-bottom:30px;align-items:center}
-.kicker{font-size:9px;letter-spacing:2.1px;color:#9b8050;margin-bottom:9px;font-weight:650}
-.top h1{font:400 clamp(28px,3vw,39px) Georgia,serif;color:#22251f;letter-spacing:-.5px}
-.btn{background:#20231f;border:1px solid #20231f;color:#fffdf6;padding:12px 17px;border-radius:7px;font-size:11px;font-weight:600;letter-spacing:.2px;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
-.btn:hover{background:#34382f;box-shadow:0 5px 14px #20231f18;transform:translateY(-1px)}
-.btn.light{background:transparent;color:#33362f;border-color:#d8d3c7}
-.btn.light:hover{background:#eeece5;box-shadow:none}
-.stats{gap:14px;margin-bottom:23px}
-.stat{background:var(--paper);border:1px solid var(--line);padding:20px 21px;border-radius:12px;box-shadow:0 3px 14px #28271f05;min-height:124px}
-.stat span{font-size:10px;color:#77796f;font-weight:550;letter-spacing:.15px}
-.stat strong{font:34px Georgia,serif;color:#292c25;margin:15px 0 5px}
-.stat small{font-size:9px;color:#9b8050;letter-spacing:.15px}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 18px #28271f05}
-.panelhead{padding:21px 23px;border-bottom:1px solid var(--line)}
-.panelhead h2{font:400 24px Georgia,serif;color:#282b25}
-.panelhead p{font-size:10px;color:#85857d;line-height:1.6}
-.filters{padding:15px 20px;gap:9px}
-.field{border:1px solid #e5e1d7;background:#fffefa;padding:11px 13px;border-radius:7px;font-size:11px;color:#35372f}
-.field:focus{border-color:#b69b68;box-shadow:0 0 0 3px #b69b6818}
-.tablewrap{overflow-x:auto}
-table{min-width:650px}
-th{background:#f5f3ed;color:#828176;font-size:9px;letter-spacing:1.15px;padding:13px 19px}
-td{padding:14px 19px;border-top:1px solid #efede6;font-size:11px;color:#45463f}
-.pname b{font-size:11px;color:#292c26;font-weight:650}
-.pname small{color:#898980;font-size:9px;max-width:260px;line-height:1.45}
-.thumb{width:46px;height:46px;border-radius:8px;background:#eeece4;color:#9b8050}
-.status{padding:5px 9px;border-radius:20px;background:#e9eee5;color:#5d7154;font-size:9px;font-weight:650}
-.status.draft,.status.unavailable{background:#f2ece2;color:#927447}
-.mini{border:1px solid #e5e1d7;background:#fffefa;padding:7px 9px;border-radius:6px;font-size:10px;color:#45463b;transition:background .15s ease,border .15s ease}
-.mini:hover{background:#f3f0e8;border-color:#c9b88f}
-.lower{gap:15px;margin-top:16px}
-.note,.activity{padding:22px 23px}
-.note h3,.activity h3{font:400 22px Georgia,serif;color:#292c25;margin-bottom:10px}
-.note p{font-size:11px;line-height:1.8;color:#77796f}
-.activity div{border-top:1px solid #eeece5;padding:11px 0;font-size:10px;color:#77796f}
-.activity span{color:#9b8050}
-.dialog{background:#fffefa;border:1px solid #e8e4da;border-radius:14px;box-shadow:0 24px 80px #17191730}
-.dialoghead{padding:21px 24px;border-bottom:1px solid #eae6dc}
-.dialoghead h2{font:400 25px Georgia,serif;color:#292c25}
-.x{color:#77796f}
-form{padding:22px 24px;gap:14px}
-label{font-size:10px;color:#74756d;font-weight:550}
-label input,label select,label textarea{border:1px solid #e5e1d7;background:#fff;padding:12px;border-radius:7px;font-size:11px;color:#30332c}
-label input:focus,label select:focus,label textarea:focus{outline:none;border-color:#b69b68;box-shadow:0 0 0 3px #b69b6818}
-.hint{padding:0 24px 20px;color:#88877e;font-size:9px;line-height:1.7}
-.settings{padding:24px;font-size:12px;line-height:2.1;color:#77796f}
-.settings b{color:#30332c}
-.login{background:#f4f2ed;backdrop-filter:blur(8px)}
-.login .dialog{width:min(430px,100%);border-radius:16px}
-.login .brand{color:#242720;text-align:center;padding:30px 0 2px;font-size:27px}
-.login .brand small{color:#9b8050}
-.login .dialoghead{justify-content:center;border:0;padding:15px 24px 0}
-.login .dialoghead h2{font-size:25px}
-.login form{grid-template-columns:1fr;padding-top:20px}
-.login .hint{text-align:center}
-.msg{color:#865f37;background:#f4eee3;border-radius:7px}
-.msg.ok{color:#52694a;background:#edf1e9}
-.preview .thumb{width:56px;height:56px}
-@media(max-width:850px){
- .shell{grid-template-columns:minmax(0,1fr)}
- .side{position:sticky;top:0;z-index:5;padding:12px 16px;gap:12px;box-shadow:0 5px 18px #17191712}
- .brand{font-size:20px;letter-spacing:4px}
- .brand small{font-size:7px;letter-spacing:2px}
- .nav{gap:4px}.nav button{padding:10px 11px}
- .main{padding:25px 17px}
- .stats{gap:10px}
-}
-@media(max-width:520px){
- .side{padding:10px 11px;gap:7px}
- .brand{font-size:16px;letter-spacing:2.5px}
- .brand small{font-size:6px;letter-spacing:1.3px;margin-top:5px}
- .nav{gap:2px}.nav button{padding:9px 8px}
- .main{padding:21px 12px}
- .top{gap:9px;margin-bottom:21px}
- .top h1{font-size:26px}
- .top .btn{font-size:10px;padding:10px 10px}
- .topbtns{gap:6px}
- .stats{gap:8px}
- .stat{padding:13px;min-height:108px}
- .stat strong{font-size:27px;margin:12px 0 4px}
- .panelhead{padding:16px}
- .filters{padding:12px}
- .panelhead h2{font-size:21px}
- .lower{gap:10px}
- .note,.activity{padding:18px}
- .form{grid-template-columns:1fr}
- .form label.full,.formactions{grid-column:1}
-}
+/* NEXTFOLIO shared dashboard visual system */
+:root{--wine:#111318;--wine2:#1b1e26;--rose:#c9a66b;--rose2:#dfc28d;--champ:#d7b979;--cream:#101216;--paper:#171a20;--ink:#ece9e2;--muted:#92949c;--line:#2b2e37}
+html{background:#101216}body{background:#101216;color:#ece9e2;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.shell{background:#101216;grid-template-columns:252px minmax(0,1fr)}
+.side{background:#0b0d11;border-right:1px solid #272a32;color:#e8e5dd;padding:30px 19px}
+.brand{font:700 22px Georgia,serif;letter-spacing:4px;color:#f1eee7}.brand small{color:#c9a66b;font:9px ui-sans-serif,system-ui;letter-spacing:2.5px}
+.store{background:#151820;border:1px solid #2c303a;color:#a9aab0;border-radius:12px}.store b{color:#f1eee7}
+.navlabel{color:#737783}.nav button{color:#aeb0b8;border-radius:10px;padding:13px 14px}.nav button.active,.nav button:hover{background:#20232c;color:#f6f1e7}.nav button span{color:#c9a66b}
+.sidefoot{border-color:#292c35;color:#9a9ca5}.sidefoot b{color:#e8e5dd}
+.main{padding:34px clamp(16px,4vw,58px);max-width:1600px}
+.kicker{color:#c9a66b;font-size:9px;letter-spacing:2.4px}
+.top h1{color:#f0ede6;font:400 clamp(28px,3vw,39px) Georgia,serif;letter-spacing:-.4px}
+.btn{background:#c9a66b;border-color:#c9a66b;color:#111318;border-radius:8px;font-weight:700}.btn:hover{background:#dfc28d;border-color:#dfc28d}.btn.light{background:#191c23;color:#d7d2c8;border-color:#383c47}.btn.red{background:#8b5559}
+.stats{gap:14px}.stat,.panel,.chart-panel{background:#171a20;border:1px solid #2b2e37;border-radius:13px;box-shadow:0 10px 28px #00000012}
+.stat{padding:19px}.stat span{color:#a1a3ab;font-size:11px}.stat strong{color:#f0ede6;font:31px Georgia,serif;margin:12px 0 5px}.stat small{color:#c9a66b}
+.panelhead{border-color:#2b2e37}.panelhead h2,.note h3,.activity h3{color:#f0ede6}.panelhead p,.note p{color:#92949c}
+.field{background:#11141a;border-color:#333742;color:#e9e6df;border-radius:8px}.field:focus{border-color:#c9a66b}
+th{background:#20232b;color:#a8a9af}td{border-color:#292d36;color:#e4e1da}.pname small{color:#999ba4}.thumb{background:#272a33;color:#d7b979}
+.status{background:#20342e;color:#9bd2b3}.status.draft,.status.unavailable{background:#3a292c;color:#e0a0a0}
+.mini{background:#1c2028;border-color:#383c47;color:#dedbd3}.mini:hover{border-color:#c9a66b;color:#e7c98d}
+.lower{gap:14px}.note,.activity{background:#171a20}.activity div{border-color:#2b2e37;color:#a3a5ad}.activity span{color:#c9a66b}
+.modal{background:#050609d9}.dialog{background:#171a20;border:1px solid #343843;border-radius:14px}.dialoghead{border-color:#2b2e37}.dialoghead h2{color:#f0ede6}
+label{color:#a5a7af}label input,label select,label textarea{background:#101319;border-color:#353944;color:#eeeae2}.hint{color:#92949c}
+.settings{color:#a3a5ad}.settings b{color:#eeeae2}
+.login{background:#101216}.login .dialog{background:#171a20;border:1px solid #343843}.login .brand{color:#f1eee7}.login .brand small{color:#c9a66b}
+.msg{color:#f0b5b5;background:#38272b}.msg.ok{color:#a9d5b7;background:#20342e}
+.analytics-wrap{margin:18px 0 22px}.analytics-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:5px 0 15px}.analytics-head h2{font:400 25px Georgia,serif;color:#f0ede6;margin:0}.analytics-head p{font-size:11px;color:#92949c;margin:6px 0 0}.demo-pill{border:1px solid #705b35;background:#282318;color:#e1c48a;border-radius:20px;padding:7px 11px;font-size:9px;letter-spacing:1px;white-space:nowrap}
+.analytics-stats{margin-bottom:14px}.analytics-stats .stat strong{font-size:29px}
+.analytics-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart-panel{padding:19px;min-width:0;overflow:hidden}.chart-title{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.chart-title h3{font:400 19px Georgia,serif;color:#f0ede6;margin:0}.chart-title p{font-size:10px;color:#92949c;margin:5px 0 0}.chart-title>span{font-size:8px;letter-spacing:1.2px;color:#c9a66b;border:1px solid #3c3528;padding:6px 8px;border-radius:5px;white-space:nowrap}
+.chart-legend{display:flex;align-items:center;gap:8px;color:#b3b4bb;font-size:9px;margin-top:18px}.chart-legend i{width:7px;height:7px;background:#c9a66b;border-radius:50%}.chart-legend i.violet{background:#9c91d2}.chart-legend b{margin-left:auto;color:#eeeae2;font-weight:600}
+.line-chart{width:100%;height:auto;display:block;margin-top:6px;overflow:visible}.grid-lines path{stroke:#30343e;stroke-width:1;stroke-dasharray:3 5;fill:none}.area{fill:url(#visitorFill)}.trend{fill:none;stroke:#c9a66b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.dots circle{fill:#171a20;stroke:#d8b979;stroke-width:2}.violet-area{fill:#9c91d2;opacity:.13}.violet-trend{stroke:#9c91d2}.violet-dots circle{stroke:#aaa0dc}.axis-labels text{fill:#777b86;font-size:9px;text-anchor:middle;letter-spacing:.5px}
+.rank-row{margin-top:19px}.rank-name{display:flex;align-items:center;gap:10px;font-size:10px}.rank-name b{color:#c9a66b;font-size:9px}.rank-name span{color:#d8d5ce;flex:1}.rank-name strong{color:#f0ede6;font-size:10px}.rank-track{height:5px;background:#292d36;border-radius:10px;margin:9px 0 0 28px;overflow:hidden}.rank-track i{display:block;height:100%;background:linear-gradient(90deg,#8e754b,#d8b979);border-radius:10px}
+.insight{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #2b2e37}.insight>span{width:30px;height:30px;border-radius:9px;background:#282318;color:#d8b979;display:grid;place-items:center;font-size:16px}.insight b{display:block;color:#e8e5dd;font-size:11px}.insight small{display:block;color:#92949c;font-size:10px;margin-top:4px}.demo-disclaimer{font-size:9px;line-height:1.6;color:#777b86;margin:14px 0 0}
+@media(max-width:850px){.side{background:#0b0d11;border-bottom:1px solid #272a32}.brand{font-size:18px}.analytics-grid{grid-template-columns:1fr}.analytics-head{align-items:flex-start;flex-direction:column}.main{padding:22px 15px}}
+@media(max-width:520px){.analytics-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-stats .stat strong{font-size:25px}.chart-panel{padding:15px}.chart-title h3{font-size:17px}.axis-labels text{font-size:8px}.demo-pill{font-size:8px}}
 
 </style></head>
 <body><div class="shell locked" id="shell">
-<aside class="side"><div class="brand">MANIKYA<small>OWNER ATELIER</small></div><div class="store"><b id="storeName">MANIKYA Jewellers</b>Store management · Live</div><div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-view="overview"><span>⌂</span>Overview</button><button data-view="products"><span>◇</span>Products</button><button data-view="collections"><span>▦</span>Collections</button><button data-view="settings"><span>⚙</span>Settings</button></nav></div><div class="sidefoot">Signed in as<br><b id="who">Store Owner</b></div></aside>
-<main class="main"><header class="top"><div><div class="kicker">MANIKYA · OWNER ATELIER</div><h1 id="heading">Welcome back.</h1></div><div class="topbtns"><button class="btn" id="add">＋ &nbsp; Add product</button><button class="btn light" id="logout">Log out</button></div></header>
+<aside class="side"><div class="brand">NEXTFOLIO<small>STORE CONTROL</small></div><div class="store"><b id="storeName">Your store</b>Store management · Shared dashboard</div><div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-view="overview"><span>⌂</span>Overview</button><button data-view="products"><span>◇</span>Products</button><button data-view="collections"><span>▦</span>Collections</button><button data-view="settings"><span>⚙</span>Settings</button></nav></div><div class="sidefoot">Signed in as<br><b id="who">Store Owner</b></div></aside>
+<main class="main"><header class="top"><div><div class="kicker">NEXTFOLIO · STORE INTELLIGENCE</div><h1 id="heading">Welcome back.</h1></div><div class="topbtns"><button class="btn" id="add">＋ &nbsp; Add product</button><button class="btn light" id="logout">Log out</button></div></header>
 <section class="view active" id="overview"><div class="stats"><div class="stat"><span>Total products</span><strong id="total">0</strong><small>In your catalogue</small></div><div class="stat"><span>Published</span><strong id="published">0</strong><small>Visible on showroom</small></div><div class="stat"><span>Drafts</span><strong id="unavailable">0</strong><small>Hidden from showroom</small></div><div class="stat"><span>Collections</span><strong id="collectionsCount">0</strong><small>Active categories</small></div></div></section>
+
+<section class="view active analytics-wrap" id="demoAnalytics">
+  <div class="analytics-head">
+    <div><div class="kicker">STOREFRONT PERFORMANCE</div><h2>Analytics overview</h2><p>Illustrative activity for the demo — not live visitor tracking.</p></div>
+    <span class="demo-pill">✦ DEMO DATA</span>
+  </div>
+  <div class="stats analytics-stats">
+    <div class="stat"><span>Store visitors</span><strong>2,840</strong><small>Sample · last 7 days</small></div>
+    <div class="stat"><span>Product views</span><strong>8,624</strong><small>Sample · last 7 days</small></div>
+    <div class="stat"><span>Returning visitors</span><strong>684</strong><small>Sample estimate</small></div>
+    <div class="stat"><span>Avg. views / visitor</span><strong>3.04</strong><small>Sample estimate</small></div>
+  </div>
+  <div class="analytics-grid">
+    <article class="chart-panel">
+      <div class="chart-title"><div><h3>Visitor activity</h3><p>Daily storefront visitors</p></div><span>LAST 7 DAYS</span></div>
+      <div class="chart-legend"><i></i> Visitors <b>2,840 total</b></div>
+      <svg class="line-chart" viewBox="0 0 700 220" role="img" aria-label="Demo visitor trend across seven days">
+        <defs><linearGradient id="visitorFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9a66b" stop-opacity=".28"/><stop offset="1" stop-color="#c9a66b" stop-opacity="0"/></linearGradient></defs>
+        <g class="grid-lines"><path d="M42 25H680 M42 70H680 M42 115H680 M42 160H680"/></g>
+        <path class="area" d="M42 150 L148 124 L254 137 L360 92 L466 108 L572 63 L680 42 L680 180 L42 180 Z"/>
+        <path class="trend" d="M42 150 L148 124 L254 137 L360 92 L466 108 L572 63 L680 42"/>
+        <g class="dots"><circle cx="42" cy="150" r="4"/><circle cx="148" cy="124" r="4"/><circle cx="254" cy="137" r="4"/><circle cx="360" cy="92" r="4"/><circle cx="466" cy="108" r="4"/><circle cx="572" cy="63" r="4"/><circle cx="680" cy="42" r="4"/></g>
+        <g class="axis-labels"><text x="42" y="205">NOV 27</text><text x="148" y="205">NOV 28</text><text x="254" y="205">NOV 29</text><text x="360" y="205">NOV 30</text><text x="466" y="205">DEC 1</text><text x="572" y="205">DEC 2</text><text x="680" y="205">DEC 3</text></g>
+      </svg>
+    </article>
+    <article class="chart-panel">
+      <div class="chart-title"><div><h3>Product engagement</h3><p>Views by day</p></div><span>LAST 7 DAYS</span></div>
+      <div class="chart-legend"><i class="violet"></i> Product views <b>8,624 total</b></div>
+      <svg class="line-chart" viewBox="0 0 700 220" role="img" aria-label="Demo product views trend across seven days">
+        <g class="grid-lines"><path d="M42 25H680 M42 70H680 M42 115H680 M42 160H680"/></g>
+        <path class="area violet-area" d="M42 143 L148 112 L254 126 L360 77 L466 96 L572 54 L680 32 L680 180 L42 180 Z"/>
+        <path class="trend violet-trend" d="M42 143 L148 112 L254 126 L360 77 L466 96 L572 54 L680 32"/>
+        <g class="dots violet-dots"><circle cx="42" cy="143" r="4"/><circle cx="148" cy="112" r="4"/><circle cx="254" cy="126" r="4"/><circle cx="360" cy="77" r="4"/><circle cx="466" cy="96" r="4"/><circle cx="572" cy="54" r="4"/><circle cx="680" cy="32" r="4"/></g>
+        <g class="axis-labels"><text x="42" y="205">NOV 27</text><text x="148" y="205">NOV 28</text><text x="254" y="205">NOV 29</text><text x="360" y="205">NOV 30</text><text x="466" y="205">DEC 1</text><text x="572" y="205">DEC 2</text><text x="680" y="205">DEC 3</text></g>
+      </svg>
+    </article>
+    <article class="chart-panel product-ranking">
+      <div class="chart-title"><div><h3>Most viewed products</h3><p>Sample product popularity</p></div><span>TOP 5</span></div>
+      <div class="rank-row"><div class="rank-name"><b>01</b><span>Polki statement set</span><strong>1,248</strong></div><div class="rank-track"><i style="width:100%"></i></div></div>
+      <div class="rank-row"><div class="rank-name"><b>02</b><span>Temple necklace</span><strong>980</strong></div><div class="rank-track"><i style="width:78%"></i></div></div>
+      <div class="rank-row"><div class="rank-name"><b>03</b><span>Kundan earrings</span><strong>746</strong></div><div class="rank-track"><i style="width:60%"></i></div></div>
+      <div class="rank-row"><div class="rank-name"><b>04</b><span>Gold bangles</span><strong>590</strong></div><div class="rank-track"><i style="width:47%"></i></div></div>
+      <div class="rank-row"><div class="rank-name"><b>05</b><span>Diamond ring</span><strong>420</strong></div><div class="rank-track"><i style="width:34%"></i></div></div>
+    </article>
+    <article class="chart-panel insight-panel">
+      <div class="chart-title"><div><h3>Demo insights</h3><p>Example of future storefront reporting</p></div><span>PREVIEW</span></div>
+      <div class="insight"><span>↗</span><div><b>Traffic trend</b><small>Visitors increased across the sample week.</small></div></div>
+      <div class="insight"><span>◇</span><div><b>Popular category</b><small>Polki leads the sample product views.</small></div></div>
+      <div class="insight"><span>◎</span><div><b>Engagement</b><small>Product views average 3.04 per visitor.</small></div></div>
+      <p class="demo-disclaimer">Demo figures are illustrative placeholders. Real visitor and product-view counts require storefront tracking and will not be collected by this preview.</p>
+    </article>
+  </div>
+</section>
+
 <section class="view active panel" id="catalogue"><div class="panelhead"><div><h2 id="tableTitle">Your catalogue</h2><p>Keep your online showroom beautifully curated.</p></div><button class="btn light" id="add2">＋ Add product</button></div><div class="filters"><input class="field search" id="search" placeholder="Search products…"><select class="field" id="catFilter"><option value="">All collections</option><option>Kundan</option><option>Polki</option><option>Bridal</option><option>Temple</option><option>Gold</option></select><select class="field" id="statusFilter"><option value="">All statuses</option><option>Published</option><option>Draft</option></select></div><div class="tablewrap"><table><thead><tr><th>Product</th><th>Collection</th><th>Price</th><th>Status</th><th>Manage</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" style="padding:35px;text-align:center;color:#8d7777;font-size:12px" hidden>No products found. Add your first piece.</div><div id="loading" style="padding:35px;text-align:center;color:#8d7777;font-size:12px">Loading your catalogue…</div></div></section>
 <section class="view panel" id="collections"><div class="panelhead"><div><h2>Collections</h2><p>Organise your jewellery into signature edits.</p></div></div><div class="settings" id="collectionList"></div></section>
-<section class="view panel" id="settings"><div class="panelhead"><div><h2>Store settings</h2><p>Your MANIKYA showroom identity.</p></div></div><div class="settings"><b>Store name:</b> <span id="storeName2">MANIKYA Jewellers</span><br><b>Brand:</b> MANIKYA (माणिक्य)<br><b>Visual identity:</b> Rose gold · Burgundy · Champagne<br><b>Mode:</b> Live · connected to your secure database<br><b>Signed in as:</b> <span id="who2"></span><br><br>Products you save here are stored in Supabase and appear on the customer showroom.</div></section>
-<section class="view active lower" id="overviewLower"><div class="panel note"><h3>Make every detail count.</h3><p>Use clear product names, accurate prices and high-quality photographs. Publish only the pieces you want customers to discover on the MANIKYA showroom.</p></div><div class="panel activity"><h3>Recent activity</h3><div id="activity"><span>✧</span> Your owner studio is ready.</div></div></section>
+<section class="view panel" id="settings"><div class="panelhead"><div><h2>Store settings</h2><p>Your store identity.</p></div></div><div class="settings"><b>Store name:</b> <span id="storeName2">Your store</span><br><b>Brand:</b> Store-specific branding<br><b>Visual identity:</b> Configured storefront identity<br><b>Mode:</b> Live · connected to your secure database<br><b>Signed in as:</b> <span id="who2"></span><br><br>Products you save here are stored in Supabase and appear on the customer showroom.</div></section>
+<section class="view active lower" id="overviewLower"><div class="panel note"><h3>Make every detail count.</h3><p>Use clear product names, accurate prices and high-quality photographs. Publish only the pieces you want customers to discover on the storefront.</p></div><div class="panel activity"><h3>Recent activity</h3><div id="activity"><span>✧</span> Your owner studio is ready.</div></div></section>
 </main></div>
 <div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Add a product</h2><button class="x" id="close">×</button></div><form id="form"><input type="hidden" id="pid">
 <label class="full">Product name<input id="name" required placeholder="e.g. Gulab Polki Necklace"></label>
@@ -142,10 +121,10 @@ label input:focus,label select:focus,label textarea:focus{outline:none;border-co
 <div class="preview" id="preview" hidden><div class="thumb"><img id="previewImg" alt=""></div><span id="previewTxt">Current photo</span></div>
 <label class="full">Or paste an image link (optional)<input id="image" type="url" placeholder="https://…"></label>
 <label class="full">Description<textarea id="description" placeholder="Describe the craftsmanship and details…"></textarea></label>
-<div class="msg" id="formMsg" hidden></div><div class="formactions"><button type="button" class="btn light" id="cancel">Cancel</button><button class="btn" type="submit" id="saveBtn">Save product</button></div></form><div class="hint">Saved securely to your MANIKYA database. Published products appear on the customer showroom.</div></div></div>
-<div class="login" id="login" hidden><div class="dialog"><div class="brand">MANIKYA<small>OWNER ATELIER</small></div><div class="dialoghead"><h2>Owner sign in</h2></div><form id="loginForm"><label>Email<input id="email" type="email" required autocomplete="username" placeholder="you@example.com"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><div class="msg" id="loginMsg" hidden></div><div class="formactions"><button class="btn" type="submit" id="loginBtn">Sign in</button></div></form><div class="hint">Private area. Only the store owner can sign in.</div></div></div>
+<div class="msg" id="formMsg" hidden></div><div class="formactions"><button type="button" class="btn light" id="cancel">Cancel</button><button class="btn" type="submit" id="saveBtn">Save product</button></div></form><div class="hint">Saved securely to your store catalogue. Published products appear on the customer showroom.</div></div></div>
+<div class="login" id="login" hidden><div class="dialog"><div class="brand">NEXTFOLIO<small>STORE CONTROL</small></div><div class="dialoghead"><h2>Owner sign in</h2></div><form id="loginForm"><label>Email<input id="email" type="email" required autocomplete="username" placeholder="you@example.com"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><div class="msg" id="loginMsg" hidden></div><div class="formactions"><button class="btn" type="submit" id="loginBtn">Sign in</button></div></form><div class="hint">Private area. Only the store owner can sign in.</div></div></div>
 <script>
-/* ===== MANIKYA owner dashboard · Supabase connection =====
+/* ===== NEXTFOLIO shared owner dashboard · Supabase connection =====
    Only the PUBLISHABLE key is used here (safe to be public).
    Security is enforced by Supabase login + Row Level Security. */
 const SB_URL="https://hvxmvpolouwqcqgupfzg.supabase.co";
@@ -203,7 +182,7 @@ async function start(){
  try{
   await loadStore();
   if(!store){$("login").hidden=true;$("shell").classList.remove("locked");$("who").textContent=$("who2").textContent=session.user.email||"Owner";return fatal("This account is not linked to a store yet. Please follow the setup step “Link your store to your owner account”.")}
-  $("storeName").textContent=$("storeName2").textContent=store.name||"MANIKYA";
+  $("storeName").textContent=$("storeName2").textContent=store.name||"Your store";
   $("who").textContent=$("who2").textContent=session.user.email||"Owner";
   $("add").disabled=$("add2").disabled=false;
   $("login").hidden=true;$("shell").classList.remove("locked");
@@ -218,10 +197,10 @@ function render(){
  $("total").textContent=items.length;$("published").textContent=items.filter(x=>x.is_active).length;$("unavailable").textContent=items.filter(x=>!x.is_active).length;$("collectionsCount").textContent=new Set(items.map(x=>x.category).filter(Boolean)).size;
  const q=$("search").value.toLowerCase(),cat=$("catFilter").value,st=$("statusFilter").value;
  const list=items.filter(x=>((x.name||"").toLowerCase().includes(q)||(x.category||"").toLowerCase().includes(q))&&(!cat||x.category===cat)&&(!st||stOf(x)===st));
- $("rows").innerHTML=list.map(x=>`<tr><td><div class="pname"><div class="thumb">${okUrl(x.image_url)?`<img src="${safe(x.image_url)}" alt="" onerror="this.style.display='none';this.parentElement.textContent='✧'">`:"✧"}</div><div><b>${safe(x.name)}</b><small>${safe(x.description||"MANIKYA creation")}</small></div></div></td><td>${safe(x.category)}</td><td>${money(x.price)}</td><td><span class="status ${stOf(x).toLowerCase()}">${stOf(x)}</span></td><td><div class="actions"><button class="mini" data-act="edit" data-id="${safe(x.id)}">Edit</button><button class="mini" data-act="toggle" data-id="${safe(x.id)}">${x.is_active?"Hide":"Publish"}</button><button class="mini" data-act="del" data-id="${safe(x.id)}">Delete</button></div></td></tr>`).join("");
+ $("rows").innerHTML=list.map(x=>`<tr><td><div class="pname"><div class="thumb">${okUrl(x.image_url)?`<img src="${safe(x.image_url)}" alt="" onerror="this.style.display='none';this.parentElement.textContent='✧'">`:"✧"}</div><div><b>${safe(x.name)}</b><small>${safe(x.description||"Store product")}</small></div></div></td><td>${safe(x.category)}</td><td>${money(x.price)}</td><td><span class="status ${stOf(x).toLowerCase()}">${stOf(x)}</span></td><td><div class="actions"><button class="mini" data-act="edit" data-id="${safe(x.id)}">Edit</button><button class="mini" data-act="toggle" data-id="${safe(x.id)}">${x.is_active?"Hide":"Publish"}</button><button class="mini" data-act="del" data-id="${safe(x.id)}">Delete</button></div></td></tr>`).join("");
  $("empty").hidden=list.length>0||!$("loading").hidden;
  $("activity").innerHTML=logs.slice(0,4).map(x=>`<div><span>✧</span>${safe(x)}</div>`).join("");
- const cats=["Kundan","Polki","Bridal","Temple","Gold"];$("collectionList").innerHTML=cats.map(c=>`<p><b>${c}</b> — ${items.filter(x=>x.category===c).length} products</p>`).join("")}
+ const cats=[...new Set(items.map(x=>x.category).filter(Boolean))].sort();$("collectionList").innerHTML=cats.map(c=>`<p><b>${c}</b> — ${items.filter(x=>x.category===c).length} products</p>`).join("")}
 
 /* ---------- photo handling ---------- */
 function shrink(f){return new Promise(res=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b),"image/jpeg",.85)};i.onerror=()=>{URL.revokeObjectURL(u);res(null)};i.src=u})}
@@ -248,7 +227,7 @@ function closeForm(){$("modal").classList.remove("show")}
 $("form").onsubmit=async e=>{
  e.preventDefault();if(busy||!store)return;busy=true;const sb=$("saveBtn");sb.disabled=true;sb.textContent="Saving…";formMsg("");
  try{
-  const id=$("pid").value,old=id?items.find(x=>String(x.id)===String(id)):null,price=Number($("price").value);
+  const id=$("pid").value,old=id?items.find(x=>x.id===id):null,price=Number($("price").value);
   if(!($("name").value.trim()))throw new Error("Please enter a product name.");
   if(!isFinite(price)||price<0)throw new Error("Please enter a valid price.");
   let img=$("image").value.trim()||null;if(img&&!okUrl(img))throw new Error("The image link must start with https://");
@@ -257,7 +236,7 @@ $("form").onsubmit=async e=>{
   const body={name:$("name").value.trim(),description:$("description").value.trim()||null,price,category:$("category").value,image_url:img,is_active:$("status").value==="Published"};
   let row;
   try{
-   if(id){const r=await rest("PATCH","products","id=eq."+encodeURIComponent(id)+"&store_id=eq."+store.id,body,"return=representation");if(!r||!r.length)throw new Error("Nothing was saved. You may not have permission to change this product.");row=r[0];items=items.map(x=>String(x.id)===String(id)?row:x);logs.unshift("Updated "+row.name+".")}
+   if(id){const r=await rest("PATCH","products","id=eq."+encodeURIComponent(id)+"&store_id=eq."+store.id,body,"return=representation");if(!r||!r.length)throw new Error("Nothing was saved. You may not have permission to change this product.");row=r[0];items=items.map(x=>x.id===id?row:x);logs.unshift("Updated "+row.name+".")}
    else{const r=await rest("POST","products","",Object.assign({store_id:store.id},body),"return=representation");row=r&&r[0];if(!row)throw new Error("Nothing was saved. You may not have permission to add products.");items.unshift(row);logs.unshift("Added "+row.name+".")}
   }catch(er){if(uploaded)dropPhoto(uploaded);throw er}
   if(old&&old.image_url&&old.image_url!==row.image_url)dropPhoto(old.image_url);
@@ -265,22 +244,22 @@ $("form").onsubmit=async e=>{
  }catch(err){formMsg(err.message==="Failed to fetch"?"Could not reach the server. Check your internet connection.":err.message)}
  busy=false;sb.disabled=false;sb.textContent="Save product"};
 async function removeItem(id){
- const p=items.find(x=>String(x.id)===String(id));if(!p||!confirm("Delete "+p.name+"? This cannot be undone."))return;
+ const p=items.find(x=>x.id===id);if(!p||!confirm("Delete "+p.name+"? This cannot be undone."))return;
  try{const r=await rest("DELETE","products","id=eq."+encodeURIComponent(id)+"&store_id=eq."+store.id,null,"return=representation");
   if(!r||!r.length)throw new Error("Nothing was deleted. You may not have permission.");
-  items=items.filter(x=>String(x.id)!==String(id));logs.unshift("Removed "+p.name+".");dropPhoto(p.image_url);render()}
+  items=items.filter(x=>x.id!==id);logs.unshift("Removed "+p.name+".");dropPhoto(p.image_url);render()}
  catch(err){alert("Could not delete: "+err.message)}}
 async function toggleItem(id){
- const p=items.find(x=>String(x.id)===String(id));if(!p)return;
+ const p=items.find(x=>x.id===id);if(!p)return;
  try{const r=await rest("PATCH","products","id=eq."+encodeURIComponent(id)+"&store_id=eq."+store.id,{is_active:!p.is_active},"return=representation");
   if(!r||!r.length)throw new Error("Nothing was changed. You may not have permission.");
-  items=items.map(x=>String(x.id)===String(id)?r[0]:x);logs.unshift((r[0].is_active?"Published ":"Hid ")+r[0].name+".");render()}
+  items=items.map(x=>x.id===id?r[0]:x);logs.unshift((r[0].is_active?"Published ":"Hid ")+r[0].name+".");render()}
  catch(err){alert("Could not update: "+err.message)}}
 $("rows").onclick=e=>{const b=e.target.closest("button[data-act]");if(!b)return;const id=b.dataset.id;
- if(b.dataset.act==="edit"){const p=items.find(x=>String(x.id)===String(id));if(p)openForm(p)}else if(b.dataset.act==="del")removeItem(id);else toggleItem(id)};
+ if(b.dataset.act==="edit"){const p=items.find(x=>x.id===id);if(p)openForm(p)}else if(b.dataset.act==="del")removeItem(id);else toggleItem(id)};
 $("add").onclick=$("add2").onclick=()=>openForm();$("close").onclick=$("cancel").onclick=closeForm;$("modal").onclick=e=>{if(e.target===$("modal"))closeForm()};
 ["search","catFilter","statusFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
-document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");const v=b.dataset.view;["overview","catalogue","collections","settings","overviewLower"].forEach(id=>$(id).classList.remove("active"));if(v==="overview"){["overview","catalogue","overviewLower"].forEach(id=>$(id).classList.add("active"))}else if(v==="products"){ $("catalogue").classList.add("active")}else{$(v).classList.add("active")} $("heading").textContent=({overview:"Welcome back.",products:"Your products.",collections:"Your collections.",settings:"Store settings."})[v];$("tableTitle").textContent=v==="products"?"Manage products":"Your catalogue"});
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");const v=b.dataset.view;["overview","catalogue","collections","settings","overviewLower","demoAnalytics"].forEach(id=>$(id).classList.remove("active"));if(v==="overview"){["overview","catalogue","overviewLower","demoAnalytics"].forEach(id=>$(id).classList.add("active"))}else if(v==="products"){ $("catalogue").classList.add("active")}else{$(v).classList.add("active")} $("heading").textContent=({overview:"Store overview.",products:"Your products.",collections:"Your collections.",settings:"Store settings."})[v];$("tableTitle").textContent=v==="products"?"Manage products":"Your catalogue"});
 $("add").disabled=$("add2").disabled=true;
 render();
 if(session)start();else showLogin("");

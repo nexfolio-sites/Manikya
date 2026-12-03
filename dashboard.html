@@ -48,6 +48,28 @@ label{color:#a5a7af}label input,label select,label textarea{background:#101319;b
 @media(max-width:850px){.side{background:#0b0d11;border-bottom:1px solid #272a32}.brand{font-size:18px}.analytics-grid{grid-template-columns:1fr}.analytics-head{align-items:flex-start;flex-direction:column}.main{padding:22px 15px}}
 @media(max-width:520px){.analytics-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-stats .stat strong{font-size:25px}.chart-panel{padding:15px}.chart-title h3{font-size:17px}.axis-labels text{font-size:8px}.demo-pill{font-size:8px}}
 
+
+/* Mobile layout correction: never reserve a desktop sidebar column on narrow screens */
+@media screen and (max-width:900px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  .shell{display:block!important;grid-template-columns:minmax(0,1fr)!important;width:100%;min-width:0}
+  .side{position:relative!important;top:auto!important;left:auto!important;width:100%!important;min-width:0!important;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px}
+  .side>div:nth-child(2){display:none}
+  .main{display:block;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:18px 13px!important;box-sizing:border-box}
+  .analytics-wrap,.analytics-grid,.chart-panel,.stats{min-width:0;max-width:100%;box-sizing:border-box}
+  .analytics-grid{grid-template-columns:minmax(0,1fr)!important}
+  .analytics-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .line-chart{max-width:100%}
+}
+.collection-create{display:flex;gap:10px;padding:20px 22px 8px;align-items:center}
+.collection-create .field{flex:1;min-width:0;padding:12px 13px}
+.collection-note{padding:0 22px 14px;color:#92949c;font-size:10px;line-height:1.5}
+.collection-list{padding:0 22px 22px}
+.collection-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #2b2e37}
+.collection-row b{display:block;color:#eeeae2;font-size:12px}.collection-row small{display:block;color:#92949c;font-size:10px;margin-top:5px}
+.collection-actions{display:flex;gap:7px;flex-wrap:wrap}.collection-empty{padding:20px 0;color:#92949c;font-size:12px}
+@media(max-width:520px){.collection-create{padding:15px;flex-direction:column;align-items:stretch}.collection-note{padding:0 15px 12px}.collection-list{padding:0 15px 18px}.collection-row{align-items:flex-start;flex-direction:column}.collection-actions{width:100%}.collection-actions .mini{flex:1}}
+
 </style></head>
 <body><div class="shell locked" id="shell">
 <aside class="side"><div class="brand">NEXTFOLIO<small>STORE CONTROL</small></div><div class="store"><b id="storeName">Your store</b>Store management · Shared dashboard</div><div><div class="navlabel">WORKSPACE</div><nav class="nav"><button class="active" data-view="overview"><span>⌂</span>Overview</button><button data-view="products"><span>◇</span>Products</button><button data-view="collections"><span>▦</span>Collections</button><button data-view="settings"><span>⚙</span>Settings</button></nav></div><div class="sidefoot">Signed in as<br><b id="who">Store Owner</b></div></aside>
@@ -108,7 +130,12 @@ label{color:#a5a7af}label input,label select,label textarea{background:#101319;b
 </section>
 
 <section class="view active panel" id="catalogue"><div class="panelhead"><div><h2 id="tableTitle">Your catalogue</h2><p>Keep your online showroom beautifully curated.</p></div><button class="btn light" id="add2">＋ Add product</button></div><div class="filters"><input class="field search" id="search" placeholder="Search products…"><select class="field" id="catFilter"><option value="">All collections</option><option>Kundan</option><option>Polki</option><option>Bridal</option><option>Temple</option><option>Gold</option></select><select class="field" id="statusFilter"><option value="">All statuses</option><option>Published</option><option>Draft</option></select></div><div class="tablewrap"><table><thead><tr><th>Product</th><th>Collection</th><th>Price</th><th>Status</th><th>Manage</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" style="padding:35px;text-align:center;color:#8d7777;font-size:12px" hidden>No products found. Add your first piece.</div><div id="loading" style="padding:35px;text-align:center;color:#8d7777;font-size:12px">Loading your catalogue…</div></div></section>
-<section class="view panel" id="collections"><div class="panelhead"><div><h2>Collections</h2><p>Organise your jewellery into signature edits.</p></div></div><div class="settings" id="collectionList"></div></section>
+<section class="view panel" id="collections">
+<div class="panelhead"><div><h2>Collections</h2><p>Create and organise categories for this store.</p></div><span class="demo-pill">DEVICE-SAVED DEMO</span></div>
+<div class="collection-create"><input id="newCollection" class="field" maxlength="40" placeholder="e.g. Antique, Everyday, Bridal edit"><button class="btn" id="createCollection" type="button">＋ Add collection</button></div>
+<p class="collection-note">Collections are saved separately for each signed-in owner on this device. Cross-device syncing requires a database addition.</p>
+<div class="collection-list" id="collectionList"></div>
+</section>
 <section class="view panel" id="settings"><div class="panelhead"><div><h2>Store settings</h2><p>Your store identity.</p></div></div><div class="settings"><b>Store name:</b> <span id="storeName2">Your store</span><br><b>Brand:</b> Store-specific branding<br><b>Visual identity:</b> Configured storefront identity<br><b>Mode:</b> Live · connected to your secure database<br><b>Signed in as:</b> <span id="who2"></span><br><br>Products you save here are stored in Supabase and appear on the customer showroom.</div></section>
 <section class="view active lower" id="overviewLower"><div class="panel note"><h3>Make every detail count.</h3><p>Use clear product names, accurate prices and high-quality photographs. Publish only the pieces you want customers to discover on the storefront.</p></div><div class="panel activity"><h3>Recent activity</h3><div id="activity"><span>✧</span> Your owner studio is ready.</div></div></section>
 </main></div>
@@ -133,7 +160,7 @@ const BUCKET="product-images",SKEY="manikya_owner_session",PUB=SB_URL+"/storage/
 const $=id=>document.getElementById(id),money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function okUrl(u){return /^https?:\/\//i.test(u||"")}
-let session=null,store=null,items=[],logs=["Your owner studio is ready.","Add or update a jewellery piece."],busy=false,storesTable="Stores";
+let session=null,store=null,items=[],collectionNames=[],logs=["Your owner studio is ready.","Add or update a jewellery piece."],busy=false,storesTable="Stores";
 try{session=JSON.parse(localStorage.getItem(SKEY))}catch(e){session=null}
 function saveSession(s){session=s;try{s?localStorage.setItem(SKEY,JSON.stringify(s)):localStorage.removeItem(SKEY)}catch(e){}}
 function toSession(d){return{access_token:d.access_token,refresh_token:d.refresh_token,expires_at:d.expires_at||Math.floor(Date.now()/1000)+(d.expires_in||3600),user:d.user}}
@@ -175,7 +202,7 @@ async function loadStore(){
  store=rows&&rows[0]||null}
 async function loadProducts(){
  const rows=await rest("GET","products","select=*&store_id=eq."+store.id+"&order=created_at.desc");
- items=rows||[];$("loading").hidden=true;render()}
+ items=rows||[];try{const saved=JSON.parse(localStorage.getItem(collectionStorageKey())||"[]");collectionNames=Array.isArray(saved)?saved.filter(x=>typeof x==="string"):[]}catch(e){collectionNames=[]}$("loading").hidden=true;render()}
 async function start(){
  if(!session)return showLogin("");
  $("loading").hidden=false;$("loading").textContent="Loading your catalogue…";
@@ -200,7 +227,42 @@ function render(){
  $("rows").innerHTML=list.map(x=>`<tr><td><div class="pname"><div class="thumb">${okUrl(x.image_url)?`<img src="${safe(x.image_url)}" alt="" onerror="this.style.display='none';this.parentElement.textContent='✧'">`:"✧"}</div><div><b>${safe(x.name)}</b><small>${safe(x.description||"Store product")}</small></div></div></td><td>${safe(x.category)}</td><td>${money(x.price)}</td><td><span class="status ${stOf(x).toLowerCase()}">${stOf(x)}</span></td><td><div class="actions"><button class="mini" data-act="edit" data-id="${safe(x.id)}">Edit</button><button class="mini" data-act="toggle" data-id="${safe(x.id)}">${x.is_active?"Hide":"Publish"}</button><button class="mini" data-act="del" data-id="${safe(x.id)}">Delete</button></div></td></tr>`).join("");
  $("empty").hidden=list.length>0||!$("loading").hidden;
  $("activity").innerHTML=logs.slice(0,4).map(x=>`<div><span>✧</span>${safe(x)}</div>`).join("");
- const cats=[...new Set(items.map(x=>x.category).filter(Boolean))].sort();$("collectionList").innerHTML=cats.map(c=>`<p><b>${c}</b> — ${items.filter(x=>x.category===c).length} products</p>`).join("")}
+ const cats=[...new Set([...collectionNames,...items.map(x=>x.category).filter(Boolean)])].sort((a,b)=>a.localeCompare(b));
+ collectionNames=cats;syncCollectionOptions();
+ $("collectionList").innerHTML=cats.length?cats.map((c,i)=>`<div class="collection-row"><div><b>${safe(c)}</b><small>${items.filter(x=>x.category===c).length} products currently assigned</small></div><div class="collection-actions"><button class="mini" data-collection-act="rename" data-collection="${safe(c)}">Rename</button><button class="mini" data-collection-act="delete" data-collection="${safe(c)}">Delete</button></div></div>`).join(""):`<div class="collection-empty">No collections yet. Add your first collection above.</div>`}
+function collectionStorageKey(){return "nextfolio_collections_"+(session?.user?.id||"guest")}
+function saveCollections(){try{localStorage.setItem(collectionStorageKey(),JSON.stringify(collectionNames))}catch(e){}}
+function syncCollectionOptions(){
+ const names=[...new Set([...collectionNames,...items.map(x=>x.category).filter(Boolean)])].sort((a,b)=>a.localeCompare(b));
+ const cat=$("category"),filter=$("catFilter");
+ if(cat){const current=cat.value;cat.innerHTML=names.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join("")||'<option value="General">General</option>';if(names.includes(current))cat.value=current}
+ if(filter){const current=filter.value;filter.innerHTML='<option value="">All collections</option>'+names.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join("");if(names.includes(current))filter.value=current}
+}
+function addCollection(){
+ const input=$("newCollection"),name=input.value.trim();
+ if(!name){alert("Enter a collection name first.");input.focus();return}
+ if([...collectionNames,...items.map(x=>x.category)].some(x=>(x||"").toLowerCase()===name.toLowerCase())){alert("That collection already exists.");return}
+ collectionNames.push(name);collectionNames.sort((a,b)=>a.localeCompare(b));saveCollections();input.value="";render()
+}
+function manageCollection(action,name){
+ const used=items.some(x=>(x.category||"").toLowerCase()===name.toLowerCase());
+ if(action==="delete"){
+  if(used){alert("This collection is assigned to existing products. Change those products to another collection first.");return}
+  if(!confirm("Delete the collection '"+name+"'?"))return;
+  collectionNames=collectionNames.filter(x=>x!==name)
+ }else if(action==="rename"){
+  const next=prompt("Enter the new collection name:",name);if(next===null)return;
+  const clean=next.trim();if(!clean){alert("Collection name cannot be empty.");return}
+  if([...collectionNames,...items.map(x=>x.category)].some(x=>x&&x.toLowerCase()===clean.toLowerCase()&&x!==name)){alert("That collection name already exists.");return}
+  if(used){alert("This collection is used by products. To avoid changing product records unexpectedly, reassign those products first, then rename the collection.");return}
+  collectionNames=collectionNames.map(x=>x===name?clean:x)
+ }
+ saveCollections();render()
+}
+$("createCollection").onclick=addCollection;
+$("newCollection").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addCollection()}});
+$("collectionList").addEventListener("click",e=>{const b=e.target.closest("button[data-collection-act]");if(b)manageCollection(b.dataset.collectionAct,b.dataset.collection)});
+
 
 /* ---------- photo handling ---------- */
 function shrink(f){return new Promise(res=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b),"image/jpeg",.85)};i.onerror=()=>{URL.revokeObjectURL(u);res(null)};i.src=u})}
@@ -217,7 +279,7 @@ $("file").onchange=()=>{const f=$("file").files[0];if(!f)return;$("preview").hid
 /* ---------- add / edit / delete ---------- */
 function formMsg(t,ok){const m=$("formMsg");m.hidden=!t;m.textContent=t||"";m.classList.toggle("ok",!!ok)}
 function openForm(p){
- $("form").reset();formMsg("");$("pid").value=p?.id||"";$("modalTitle").textContent=p?"Edit product":"Add a product";
+ syncCollectionOptions();$("form").reset();formMsg("");$("pid").value=p?.id||"";$("modalTitle").textContent=p?"Edit product":"Add a product";
  $("preview").hidden=true;
  if(p){const cs=$("category");if(![...cs.options].some(o=>o.value===p.category||o.text===p.category)&&p.category){cs.add(new Option(p.category))}
   $("name").value=p.name||"";$("category").value=p.category||"Kundan";$("price").value=p.price;$("status").value=stOf(p);$("image").value=p.image_url||"";$("description").value=p.description||"";
@@ -227,7 +289,7 @@ function closeForm(){$("modal").classList.remove("show")}
 $("form").onsubmit=async e=>{
  e.preventDefault();if(busy||!store)return;busy=true;const sb=$("saveBtn");sb.disabled=true;sb.textContent="Saving…";formMsg("");
  try{
-  const id=$("pid").value,old=id?items.find(x=>x.id===id):null,price=Number($("price").value);
+  const id=$("pid").value,old=id?items.find(x=>String(x.id)===String(id)):null,price=Number($("price").value);
   if(!($("name").value.trim()))throw new Error("Please enter a product name.");
   if(!isFinite(price)||price<0)throw new Error("Please enter a valid price.");
   let img=$("image").value.trim()||null;if(img&&!okUrl(img))throw new Error("The image link must start with https://");
@@ -236,7 +298,7 @@ $("form").onsubmit=async e=>{
   const body={name:$("name").value.trim(),description:$("description").value.trim()||null,price,category:$("category").value,image_url:img,is_active:$("status").value==="Published"};
   let row;
   try{
-   if(id){const r=await rest("PATCH","products","id=eq."+encodeURIComponent(id)+"&store_id=eq."+store.id,body,"return=representation");if(!r||!r.length)throw new Error("Nothing was saved. You may not have permission to change this product.");row=r[0];items=items.map(x=>x.id===id?row:x);logs.unshift("Updated "+row.name+".")}
+   if(id){const r=await rest("PATCH","products","id=eq."+encodeURIComponent(id)+"&store_id=eq."+store.id,body,"return=representation");if(!r||!r.length)throw new Error("Nothing was saved. You may not have permission to change this product.");row=r[0];items=items.map(x=>String(x.id)===String(id)?row:x);logs.unshift("Updated "+row.name+".")}
    else{const r=await rest("POST","products","",Object.assign({store_id:store.id},body),"return=representation");row=r&&r[0];if(!row)throw new Error("Nothing was saved. You may not have permission to add products.");items.unshift(row);logs.unshift("Added "+row.name+".")}
   }catch(er){if(uploaded)dropPhoto(uploaded);throw er}
   if(old&&old.image_url&&old.image_url!==row.image_url)dropPhoto(old.image_url);
@@ -244,19 +306,19 @@ $("form").onsubmit=async e=>{
  }catch(err){formMsg(err.message==="Failed to fetch"?"Could not reach the server. Check your internet connection.":err.message)}
  busy=false;sb.disabled=false;sb.textContent="Save product"};
 async function removeItem(id){
- const p=items.find(x=>x.id===id);if(!p||!confirm("Delete "+p.name+"? This cannot be undone."))return;
+ const p=items.find(x=>String(x.id)===String(id));if(!p||!confirm("Delete "+p.name+"? This cannot be undone."))return;
  try{const r=await rest("DELETE","products","id=eq."+encodeURIComponent(id)+"&store_id=eq."+store.id,null,"return=representation");
   if(!r||!r.length)throw new Error("Nothing was deleted. You may not have permission.");
-  items=items.filter(x=>x.id!==id);logs.unshift("Removed "+p.name+".");dropPhoto(p.image_url);render()}
+  items=items.filter(x=>String(x.id)!==String(id));logs.unshift("Removed "+p.name+".");dropPhoto(p.image_url);render()}
  catch(err){alert("Could not delete: "+err.message)}}
 async function toggleItem(id){
- const p=items.find(x=>x.id===id);if(!p)return;
+ const p=items.find(x=>String(x.id)===String(id));if(!p)return;
  try{const r=await rest("PATCH","products","id=eq."+encodeURIComponent(id)+"&store_id=eq."+store.id,{is_active:!p.is_active},"return=representation");
   if(!r||!r.length)throw new Error("Nothing was changed. You may not have permission.");
-  items=items.map(x=>x.id===id?r[0]:x);logs.unshift((r[0].is_active?"Published ":"Hid ")+r[0].name+".");render()}
+  items=items.map(x=>String(x.id)===String(id)?r[0]:x);logs.unshift((r[0].is_active?"Published ":"Hid ")+r[0].name+".");render()}
  catch(err){alert("Could not update: "+err.message)}}
 $("rows").onclick=e=>{const b=e.target.closest("button[data-act]");if(!b)return;const id=b.dataset.id;
- if(b.dataset.act==="edit"){const p=items.find(x=>x.id===id);if(p)openForm(p)}else if(b.dataset.act==="del")removeItem(id);else toggleItem(id)};
+ if(b.dataset.act==="edit"){const p=items.find(x=>String(x.id)===String(id));if(p)openForm(p)}else if(b.dataset.act==="del")removeItem(id);else toggleItem(id)};
 $("add").onclick=$("add2").onclick=()=>openForm();$("close").onclick=$("cancel").onclick=closeForm;$("modal").onclick=e=>{if(e.target===$("modal"))closeForm()};
 ["search","catFilter","statusFilter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");const v=b.dataset.view;["overview","catalogue","collections","settings","overviewLower","demoAnalytics"].forEach(id=>$(id).classList.remove("active"));if(v==="overview"){["overview","catalogue","overviewLower","demoAnalytics"].forEach(id=>$(id).classList.add("active"))}else if(v==="products"){ $("catalogue").classList.add("active")}else{$(v).classList.add("active")} $("heading").textContent=({overview:"Store overview.",products:"Your products.",collections:"Your collections.",settings:"Store settings."})[v];$("tableTitle").textContent=v==="products"?"Manage products":"Your catalogue"});
